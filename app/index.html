@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eStandards App — Engineering Standards Assistant</title>
+  <link rel="stylesheet" href="/app/css/app.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a href="/" class="app-header__logo">eStandards</a>
+      <div class="app-header__meta">
+        <span id="index-status" class="status-badge">Checking index…</span>
+        <span id="usage-status" class="usage-badge"></span>
+      </div>
+    </div>
+  </header>
+
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1>Sign in to eStandards</h1>
+      <p class="login-card__sub">Engineering design guidance from your standards library — not legal summaries.</p>
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@company.com">
+        <label for="invite-code">Invite code</label>
+        <input type="text" id="invite-code" name="invite_code" required placeholder="estandards-beta">
+        <button type="submit" class="btn btn--primary">Continue</button>
+      </form>
+      <p id="login-error" class="form-error" role="alert"></p>
+    </div>
+  </div>
+
+  <main id="app-main" class="app-main hidden" aria-label="Standards assistant">
+    <section class="chat-column" aria-label="Chat">
+      <h2 class="panel-heading">Ask a question</h2>
+      <div id="chat-history" class="chat-history" aria-live="polite"></div>
+      <form id="query-form" class="query-form">
+        <label for="question" class="visually-hidden">Your question</label>
+        <textarea
+          id="question"
+          name="question"
+          rows="4"
+          required
+          placeholder="e.g. What are NFPA 855 requirements for lithium-ion BESS?"
+        ></textarea>
+        <button type="submit" class="btn btn--primary" id="submit-btn">Get design guidance</button>
+      </form>
+      <p id="query-error" class="form-error" role="alert"></p>
+    </section>
+
+    <section class="results-column" aria-label="Engineering guidance">
+      <div id="loading" class="loading hidden" role="status">Analyzing standards and building engineering guidance…</div>
+      <div id="results-empty" class="results-empty">
+        <p>Ask a question to get actionable design guidance grouped by engineering topic — with deliverables, source traceability, and multiple view modes.</p>
+      </div>
+      <div id="results" class="results hidden">
+        <div class="view-mode-bar" role="tablist" aria-label="Output view mode">
+          <button type="button" class="view-mode-btn view-mode-btn--active" data-mode="design_engineer" role="tab" aria-selected="true">Design Engineer</button>
+          <button type="button" class="view-mode-btn" data-mode="compliance" role="tab" aria-selected="false">Compliance</button>
+          <button type="button" class="view-mode-btn" data-mode="traceability" role="tab" aria-selected="false">Traceability</button>
+        </div>
+        <div id="results-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="source-drawer" class="sources-drawer hidden" aria-label="Source reference viewer">
+    <div class="sources-drawer__header">
+      <h2 id="source-drawer-title">Source Reference</h2>
+      <button type="button" id="close-source-drawer" class="btn btn--ghost" aria-label="Close source viewer">Close</button>
+    </div>
+    <div id="source-drawer-content" class="sources-drawer__content"></div>
+  </aside>
+
+  <script src="/app/js/render-utils.js?v=5"></script>
+  <script src="/app/js/app.js?v=5"></script>
+</body>
+</html>

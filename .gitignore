@@ -1,0 +1,14 @@
+.env
+.env.local
+data/chroma/
+data/*.db
+backend/data/
+standards/*.pdf
+Standards/*.pdf
+__pycache__/
+*.pyc
+.venv/
+venv/
+.cursor/
+debug-*.log
+*.log

@@ -1,0 +1,34 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# After deploy: upload PDFs to /var/data/standards via Render Shell, then reindex.
+services:
+  - type: web
+    name: estandards
+    runtime: python
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: estandards-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: STANDARDS_DIR
+        value: /var/data/standards
+      - key: CHROMA_DIR
+        value: /var/data/chroma
+      - key: DATABASE_PATH
+        value: /var/data/estandards.db
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ADMIN_REINDEX_KEY
+        generateValue: true
+      - key: DEFAULT_INVITE_CODE
+        value: estandards-beta
+      - key: MONTHLY_MESSAGE_LIMIT
+        value: "10"
+      - key: CORS_ORIGINS
+        sync: false
